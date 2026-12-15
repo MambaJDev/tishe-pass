@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#041827">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Приглашение в Twilight Zone</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 49% -22%,#275964 0,#0a3043 35%,#061c2e 62%,#020d19);font:16px/1.55 system-ui,sans-serif;color:#dcf6eb;text-align:center}main{max-width:27em;padding:2em 1.5em}svg{width:9.4em;height:8em;color:#a0e3db}h1{font:clamp(35px,9vw,49px)/1.15 Georgia,serif;letter-spacing:.025em;margin:.2em auto .35em}small{font-size:11px;letter-spacing:.22em;color:#d6c597}p{margin:1.3em auto;color:#c8e3e2}a,button{margin:.4em auto;display:block;width:100%;border-radius:2em;padding:.89em 1em;font:600 16px/1.4 system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1px solid #68979b;background:transparent;color:#cdebe8}a{background:#bbefdc;color:#082736;border-color:transparent}footer{font-size:.88em;color:#9bbbc1;margin:1.4em 0}[hidden]{display:none}
+</style></head><body><main>
+<svg viewBox="0 0 160 132" fill="none" stroke="currentColor" aria-hidden="true">
+<circle cx="80" cy="65" r="59" opacity=".45"/><circle cx="80" cy="65" r="55" stroke-dasharray="1 5"/>
+<path d="M4 69Q26 107 79 66T156 55M6 76Q27 114 80 72T154 62M11 84Q31 118 81 78T150 69M19 94Q33 122 82 84T145 76M29 104Q40 124 83 90T138 85"/>
+<circle cx="67" cy="47" r="11" stroke="#eed7a4"/><circle cx="67" cy="47" r="7" fill="#eed7a4" stroke="none"/></svg>
+<div><small>ЛИНИЯ ПРИЛИВА</small></div><h1>Twilight Zone</h1>
+<p id="status" role="status">Откройте полную ссылку из приглашения в комнату.</p>
+<section hidden id="actions"><a id="play">Открыть игру</a>
+<button type="button" id="copy">Скопировать приглашение</button>
+<footer>Установите ту же версию Twilight Zone для Android, что и у создателя комнаты. Если игра не открывается, откройте ссылку в браузере или скопируйте приглашение и запустите игру.</footer></section>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+function invite(){
+ const match=/^#([A-Za-z0-9]{6})$/.exec(location.hash);
+ el("actions").hidden=!match;
+ if(!match){el("status").textContent="Ссылка неполная. Попросите друга прислать приглашение ещё раз.";el("play").removeAttribute("href");return}
+ const code=match[1].toUpperCase();
+ const app="twilightzone11://join/"+code;
+ const intent="intent://join/"+code+"#Intent;scheme=twilightzone11;package=com.twilightzone.tide3d.eleventh;end";
+ el("play").href=/Android/i.test(navigator.userAgent)?intent:app;
+ el("status").textContent="Вас приглашают в подводный мир. Комната "+code;
+ el("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(location.origin+location.pathname+"#"+code);el("status").textContent="Приглашение скопировано. Откройте Twilight Zone."}
+  catch{el("status").textContent="Скопируйте ссылку из адресной строки браузера."}
+ };
+ if(/Android/i.test(navigator.userAgent)&&document.visibilityState==="visible")location.replace(app);
+}
+addEventListener("hashchange",invite);invite()
+</script></main></body></html>
